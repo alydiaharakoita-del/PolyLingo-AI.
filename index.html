@@ -2,165 +2,60 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PolyLingo AI</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1020">
+<meta name="description" content="PolyLingo AI — un espace simple pour transcrire et comprendre vos vidéos.">
 <link rel="manifest" href="./manifest.json">
-<meta name="theme-color" content="#172554">
-
+<title>PolyLingo AI — Comprendre sans frontières</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#0b1020;color:#f1f5f9;font-family:Arial,sans-serif}
-header{padding:28px 18px;background:linear-gradient(135deg,#172554,#312e81)}
-header h1{margin:0;font-size:28px}
-header p{color:#cbd5e1;font-size:14px}
-main{max-width:850px;margin:auto;padding:18px}
-.card{background:#151d30;border:1px solid #29344d;border-radius:15px;padding:18px;margin-bottom:17px}
-h2{font-size:18px;margin-top:0}
-textarea{width:100%;min-height:190px;background:#0b1222;color:white;border:1px solid #394663;border-radius:10px;padding:13px;font-size:15px}
-button,select{border:0;border-radius:9px;padding:12px;margin:5px 3px 5px 0;font-size:14px}
-button{background:#6366f1;color:white;font-weight:bold}
-button.secondary{background:#293650}
-select{background:#293650;color:white}
-.output{white-space:pre-wrap;line-height:1.6;color:#dbeafe;font-size:14px}
-.small{font-size:12px;color:#94a3b8}
-footer{text-align:center;color:#64748b;padding:25px;font-size:12px}
+:root{color-scheme:dark;--bg:#0b1020;--panel:#121a2d;--line:#26334d;--text:#eef3ff;--muted:#9aa9c2;--blue:#668cff;--cyan:#56d6d0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 12% 0%,#1a2a50 0,transparent 42%),var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;min-height:100vh}
+.wrap{width:min(1080px,100% - 36px);margin:auto}.top{display:flex;align-items:center;justify-content:space-between;padding:22px 0;border-bottom:1px solid #ffffff12}
+.brand{display:flex;align-items:center;gap:11px;font-size:20px;font-weight:850;letter-spacing:-.5px}.mark{width:39px;height:39px;border-radius:13px;background:linear-gradient(135deg,var(--blue),var(--cyan));display:grid;place-items:center;color:#071225;font-weight:900}
+.pill{border:1px solid #ffffff20;border-radius:99px;padding:7px 11px;color:#c3d2eb;font-size:12px}
+.hero{padding:76px 0 58px;max-width:790px}.eyebrow{color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase}
+h1{font-size:clamp(36px,7vw,62px);line-height:1.04;letter-spacing:-2.2px;margin:16px 0}.hero p{font-size:17px;line-height:1.75;color:var(--muted);max-width:680px;margin:0}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:27px}.btn{display:inline-flex;align-items:center;justify-content:center;padding:14px 19px;border-radius:12px;font-size:14px;font-weight:800;text-decoration:none}.primary{background:linear-gradient(135deg,#668cff,#4d70e8);color:white}.secondary{background:#1a2942;border:1px solid #344563;color:#e5edff}
+.section-title{font-size:22px;letter-spacing:-.5px;margin:0 0 17px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;padding-bottom:54px}
+.card{background:linear-gradient(145deg,#151f35,#10182a);border:1px solid var(--line);border-radius:18px;padding:21px}.ico{width:40px;height:40px;border-radius:12px;background:#26395d;display:grid;place-items:center;font-size:19px;margin-bottom:16px}.card h3{font-size:16px;margin:0 0 8px}.card p{font-size:13px;line-height:1.7;color:var(--muted);margin:0}
+.languages{border:1px solid var(--line);background:#111a2c;border-radius:18px;padding:23px;margin-bottom:54px}.languages p{color:var(--muted);line-height:1.7;font-size:14px;margin:8px 0 0}
+footer{border-top:1px solid #ffffff12;text-align:center;padding:23px 0 32px;color:#71819d;font-size:12px}
+@media(max-width:700px){.hero{padding:54px 0 42px}.grid{grid-template-columns:1fr}.card{padding:18px}.pill{font-size:11px}}
 </style>
 </head>
-
 <body>
-
-<header>
-<h1>🌍 PolyLingo AI</h1>
-<p>Comprendre, traduire et résumer les vidéos du monde entier.</p>
+<div class="wrap">
+<header class="top">
+<a class="brand" href="./"><span class="mark">P</span><span>PolyLingo AI</span></a>
+<span class="pill">VIDEO & LANGUES</span>
 </header>
-
 <main>
-
-<div class="card">
-<h2>🎬 Transcription</h2>
-<p class="small">Colle une transcription ou un texte ici.</p>
-<textarea id="source" placeholder="Colle ton texte arabe, hassaniya, français ou anglais..."></textarea>
-<p class="small" id="count">0 mot</p>
+<section class="hero">
+<div class="eyebrow">Comprendre. Transcrire. Traduire.</div>
+<h1>Les langues ne devraient jamais être une barrière.</h1>
+<p>PolyLingo AI vous aide à récupérer le texte disponible dans vos vidéos YouTube, à le consulter, à le traduire et à exporter vos transcriptions.</p>
+<div class="actions">
+<a class="btn primary" href="./youtube.html">Commencer la transcription&nbsp; →</a>
+<a class="btn secondary" href="#fonctionnalites">Découvrir le studio</a>
 </div>
-
-<div class="card">
-<h2>🌐 Traduction</h2>
-<p class="small">Choisis la langue de destination.</p>
-<select id="language">
-<option value="fr">Français</option>
-<option value="ar">Arabe</option>
-<option value="en">Anglais</option>
-<option value="es">Espagnol</option>
-<option value="de">Allemand</option>
-</select>
-<br>
-<button onclick="translateText()">Traduire</button>
+</section>
+<section id="fonctionnalites">
+<h2 class="section-title">Un studio simple et pratique</h2>
+<div class="grid">
+<article class="card"><div class="ico">▶</div><h3>Transcription YouTube</h3><p>Récupérez les sous-titres disponibles d'une vidéo et consultez le texte dans un espace dédié.</p></article>
+<article class="card"><div class="ico">文</div><h3>Traduction</h3><p>Ouvrez la traduction du texte vers le français avec Google Traduction.</p></article>
+<article class="card"><div class="ico">⇩</div><h3>Exportation</h3><p>Copiez votre texte ou téléchargez la transcription au format TXT et les sous-titres horodatés au format SRT lorsque les horodatages sont disponibles.</p></article>
 </div>
-
-<div class="card">
-<h2>🧠 Résumé</h2>
-<button onclick="summarize()">Générer un résumé simple</button>
-<div class="output" id="summary">Ton résumé apparaîtra ici.</div>
-</div>
-
-<div class="card">
-<h2>💬 Sous-titres</h2>
-<button onclick="generateSRT()">Générer SRT</button>
-<button class="secondary" onclick="downloadSRT()">Télécharger SRT</button>
-<div class="output" id="subtitles">Tes sous-titres apparaîtront ici.</div>
-</div>
-
-<div class="card">
-<h2>📋 Copier le texte</h2>
-<button onclick="copyText()">Copier la transcription</button>
-<span class="small" id="message"></span>
-</div>
-
+</section>
+<section class="languages">
+<h2 class="section-title">Un projet tourné vers les langues</h2>
+<p>PolyLingo AI a notamment vocation à faciliter l'accès aux contenus en arabe et dans ses dialectes — hassaniya, égyptien, maghrébin, levantin et khaliji — ainsi qu'en français et en anglais. La disponibilité réelle dépend des sous-titres fournis par chaque vidéo et des services connectés.</p>
+</section>
 </main>
-
-<footer>
-PolyLingo AI · Version expérimentale
-</footer>
-
+<footer>PolyLingo AI · Un outil en évolution</footer>
+</div>
 <script>
-const source = document.getElementById("source");
-let srtContent = "";
-
-source.addEventListener("input", () => {
-const words = source.value.trim().split(/\s+/).filter(Boolean);
-document.getElementById("count").textContent =
-words.length + (words.length > 1 ? " mots" : " mot");
-});
-
-function translateText(){
-const text = source.value.trim();
-if(!text){alert("Colle d'abord un texte.");return;}
-const lang = document.getElementById("language").value;
-const url = "https://translate.google.com/?sl=auto&tl=" +
-lang + "&text=" + encodeURIComponent(text) + "&op=translate";
-window.open(url,"_blank");
-}
-
-function summarize(){
-const text = source.value.trim();
-if(!text){alert("Colle d'abord un texte.");return;}
-const sentences = text.match(/[^.!?؟]+[.!?؟]?/g) || [text];
-const clean = sentences.map(s=>s.trim()).filter(Boolean);
-const amount = Math.max(1,Math.ceil(clean.length * 0.3));
-document.getElementById("summary").textContent =
-clean.slice(0,amount).join(" ") +
-"\n\nRésumé simplifié : les premières phrases ont été sélectionnées. Ce n'est pas encore un résumé généré par IA.";
-}
-
-function timeFormat(seconds){
-const h = String(Math.floor(seconds/3600)).padStart(2,"0");
-const m = String(Math.floor((seconds%3600)/60)).padStart(2,"0");
-const s = String(seconds%60).padStart(2,"0");
-return `${h}:${m}:${s},000`;
-}
-
-function generateSRT(){
-const text = source.value.trim();
-if(!text){alert("Colle d'abord une transcription.");return;}
-const sentences = text.match(/[^.!?؟]+[.!?؟]?/g) || [text];
-const clean = sentences.map(s=>s.trim()).filter(Boolean);
-srtContent = clean.map((sentence,i)=>{
-return `${i+1}\n${timeFormat(i*4)} --> ${timeFormat(i*4+4)}\n${sentence}`;
-}).join("\n\n");
-document.getElementById("subtitles").textContent = srtContent;
-}
-
-function downloadSRT(){
-if(!srtContent){alert("Génère d'abord les sous-titres.");return;}
-const blob = new Blob([srtContent],{type:"text/plain;charset=utf-8"});
-const link = document.createElement("a");
-link.href = URL.createObjectURL(blob);
-link.download = "polylingo-sous-titres.srt";
-link.click();
-URL.revokeObjectURL(link.href);
-}
-
-async function copyText(){
-const text = source.value.trim();
-if(!text){alert("Aucun texte à copier.");return;}
-try{
-await navigator.clipboard.writeText(text);
-document.getElementById("message").textContent = "Copié !";
-}catch(e){
-document.getElementById("message").textContent = "Copie indisponible.";
-}
-}
-
-// Activation de la PWA
-if ("serviceWorker" in navigator) {
-window.addEventListener("load", () => {
-navigator.serviceWorker.register("./sw.js")
-.then(() => console.log("PolyLingo PWA activée"))
-.catch(error => console.error("Erreur PWA :", error));
-});
-}
+if("serviceWorker" in navigator){window.addEventListener("load",()=>{navigator.serviceWorker.register("./sw.js").catch(()=>{});});}
 </script>
-
 </body>
 </html>
-
