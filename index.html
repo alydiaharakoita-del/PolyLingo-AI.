@@ -1,0 +1,155 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PolyLingo AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1020;color:#f1f5f9;font-family:Arial,sans-serif}
+header{padding:25px 18px;background:linear-gradient(135deg,#172554,#312e81)}
+header h1{margin:0;font-size:27px}
+header p{color:#cbd5e1;font-size:14px}
+main{max-width:850px;margin:auto;padding:18px}
+.card{background:#151d30;border:1px solid #29344d;border-radius:15px;padding:17px;margin-bottom:17px}
+h2{font-size:18px;margin-top:0}
+textarea{width:100%;min-height:190px;background:#0b1222;color:white;border:1px solid #394663;border-radius:10px;padding:13px;font-size:15px;resize:vertical}
+button,select{border:0;border-radius:9px;padding:12px;margin:5px 3px 5px 0;font-size:14px}
+button{background:#6366f1;color:white;font-weight:bold;cursor:pointer}
+button.secondary{background:#293650}
+select{background:#293650;color:white}
+.output{white-space:pre-wrap;line-height:1.6;color:#dbeafe;font-size:14px}
+.small{font-size:12px;color:#94a3b8}
+footer{text-align:center;color:#64748b;padding:25px;font-size:12px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🌍 PolyLingo AI</h1>
+<p>Comprendre, traduire et résumer les vidéos du monde entier.</p>
+</header>
+
+<main>
+
+<div class="card">
+<h2>🎬 Espace de transcription</h2>
+<p class="small">Colle ici une transcription ou un texte.</p>
+<textarea id="source" placeholder="Colle ton texte arabe, français, anglais ou autre ici..."></textarea>
+<p class="small" id="count">0 mot</p>
+</div>
+
+<div class="card">
+<h2>🌐 Traduction</h2>
+<p class="small">Choisis la langue de destination.</p>
+<select id="language">
+<option value="fr">Français</option>
+<option value="ar">Arabe</option>
+<option value="en">Anglais</option>
+<option value="es">Espagnol</option>
+<option value="de">Allemand</option>
+</select>
+<br>
+<button onclick="translateText()">Traduire le texte</button>
+<p class="small">La traduction s'ouvrira dans Google Traduction.</p>
+</div>
+
+<div class="card">
+<h2>🧠 Résumé de texte</h2>
+<button onclick="summarize()">Générer un résumé simple</button>
+<div class="output" id="summary">Ton résumé apparaîtra ici.</div>
+</div>
+
+<div class="card">
+<h2>💬 Générateur de sous-titres</h2>
+<p class="small">Crée des sous-titres SRT à partir du texte collé.</p>
+<button onclick="generateSRT()">Générer les sous-titres</button>
+<button class="secondary" onclick="downloadSRT()">Télécharger SRT</button>
+<div class="output" id="subtitles">Les sous-titres apparaîtront ici.</div>
+</div>
+
+<div class="card">
+<h2>📋 Copier le texte</h2>
+<button onclick="copyText()">Copier la transcription</button>
+<span class="small" id="message"></span>
+</div>
+
+</main>
+
+<footer>PolyLingo AI · Première version expérimentale</footer>
+
+<script>
+const source = document.getElementById("source");
+let srtContent = "";
+
+source.addEventListener("input", () => {
+const words = source.value.trim().split(/\s+/).filter(Boolean);
+document.getElementById("count").textContent =
+words.length + (words.length > 1 ? " mots" : " mot");
+});
+
+function translateText(){
+const text = source.value.trim();
+if(!text){alert("Colle d'abord un texte.");return;}
+const lang = document.getElementById("language").value;
+const url = "https://translate.google.com/?sl=auto&tl=" +
+lang + "&text=" + encodeURIComponent(text) + "&op=translate";
+window.open(url,"_blank");
+}
+
+function summarize(){
+const text = source.value.trim();
+if(!text){alert("Colle d'abord un texte.");return;}
+const sentences = text.match(/[^.!?؟]+[.!?؟]?/g) || [text];
+const clean = sentences.map(s=>s.trim()).filter(Boolean);
+const amount = Math.max(1,Math.ceil(clean.length * 0.3));
+document.getElementById("summary").textContent =
+clean.slice(0,amount).join(" ") +
+"\n\nRésumé automatique simplifié : les premières phrases ont été sélectionnées. Ce n'est pas encore un résumé généré par IA.";
+}
+
+function timeFormat(seconds){
+const h = String(Math.floor(seconds/3600)).padStart(2,"0");
+const m = String(Math.floor((seconds%3600)/60)).padStart(2,"0");
+const s = String(seconds%60).padStart(2,"0");
+return `${h}:${m}:${s},000`;
+}
+
+function generateSRT(){
+const text = source.value.trim();
+if(!text){alert("Colle d'abord une transcription.");return;}
+const sentences = text.match(/[^.!?؟]+[.!?؟]?/g) || [text];
+const clean = sentences.map(s=>s.trim()).filter(Boolean);
+srtContent = clean.map((sentence,i)=>{
+const start = i*4;
+const end = start+4;
+return `${i+1}\n${timeFormat(start)} --> ${timeFormat(end)}\n${sentence}`;
+}).join("\n\n");
+document.getElementById("subtitles").textContent = srtContent;
+}
+
+function downloadSRT(){
+if(!srtContent){alert("Génère d'abord les sous-titres.");return;}
+const blob = new Blob([srtContent],{type:"text/plain;charset=utf-8"});
+const link = document.createElement("a");
+link.href = URL.createObjectURL(blob);
+link.download = "polyl ingo-sous-titres.srt".replace(" ","");
+link.click();
+URL.revokeObjectURL(link.href);
+}
+
+async function copyText(){
+const text = source.value.trim();
+if(!text){alert("Il n'y a aucun texte à copier.");return;}
+try{
+await navigator.clipboard.writeText(text);
+document.getElementById("message").textContent = "Copié !";
+}catch(e){
+document.getElementById("message").textContent =
+"Copie non disponible dans ce navigateur.";
+}
+}
+</script>
+</body>
+</html>
