@@ -1,31 +1,379 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0b1020">
-<meta name="description" content="PolyLingo AI — transcription et sous-titres vidéo"><title>PolyLingo AI — Studio vidéo</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1020">
+<meta name="description" content="PolyLingo AI — transcription et sous-titres vidéo">
+<title>PolyLingo AI — Studio vidéo</title>
 <style>
-:root{color-scheme:dark;--bg:#0b1020;--panel:#121c31;--line:#293956;--txt:#eff4ff;--muted:#a2b0c8;--blue:#668cff;--cyan:#56d6d0}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#1b2b50 0,transparent 42%),var(--bg);color:var(--txt);font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif}.wrap{width:min(1000px,calc(100% - 32px));margin:auto}.top{display:flex;justify-content:space-between;align-items:center;padding:20px 0;border-bottom:1px solid #ffffff18}.brand{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:800}.mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--blue),var(--cyan));display:grid;place-items:center;color:#071225}.tag{font-size:11px;color:#c2d0e8;border:1px solid #ffffff25;border-radius:30px;padding:7px 10px}.hero{padding:46px 0 26px}.eyebrow{color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}h1{font-size:clamp(30px,6vw,46px);line-height:1.1;letter-spacing:-1.5px;margin:12px 0}.hero p,.sub{color:var(--muted);line-height:1.65}.hero p{max-width:700px}.grid{display:grid;gap:18px;padding-bottom:40px}.card{background:linear-gradient(145deg,#162139,#10182a);border:1px solid var(--line);border-radius:18px;padding:21px;box-shadow:0 16px 45px #0002}.head{display:flex;gap:12px;align-items:center;margin-bottom:16px}.ico{width:38px;height:38px;border-radius:12px;background:#293d63;display:grid;place-items:center}h2{font-size:18px;margin:0}.sub{font-size:13px;margin:4px 0 0}label{display:block;margin:15px 0 8px;font-size:13px;font-weight:700;color:#cbd7eb}input,textarea{width:100%;border:1px solid #394a68;background:#0a1222;color:var(--txt);border-radius:11px;padding:14px;font:inherit;outline:none}input:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px #668cff22}textarea{min-height:230px;resize:vertical;line-height:1.7}.row{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}button{border:0;border-radius:10px;padding:12px 15px;font:inherit;font-size:13px;font-weight:750;cursor:pointer}.primary{background:linear-gradient(135deg,#668cff,#4e70e5);color:white}.secondary{background:#263754;color:#e9f0ff;border:1px solid #3b4d6c}.ghost{background:transparent;color:#c5d2e8;border:1px solid #3b4d6c}button:disabled{opacity:.55;cursor:wait}#status{margin:14px 0 0;padding:12px;background:#0a1425;border:1px solid #293956;border-radius:10px;color:#b5c7e4;font-size:13px;line-height:1.5}#status.ok{color:#82e3b8}#status.error{color:#ffaaa8}#playerBox{margin-top:16px;border-radius:13px;overflow:hidden}#player{display:block;width:100%;aspect-ratio:16/9;border:0}.hidden{display:none!important}.footer{text-align:center;color:#71819d;border-top:1px solid #ffffff18;padding:22px 0 32px;font-size:12px}@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}.video{grid-column:1/-1}}@media(max-width:520px){.card{padding:16px}.hero{padding-top:34px}}
-</style></head>
-<body><div class="wrap">
-<header class="top"><a class="brand" href="./"><span class="mark">P</span>PolyLingo AI</a><span class="tag">VIDEO STUDIO</span></header>
-<section class="hero"><div class="eyebrow">Comprendre · Transcrire · Traduire</div><h1>Vos vidéos, leurs mots.<br>Sans barrière de langue.</h1><p>Collez un lien YouTube pour récupérer les sous-titres disponibles, consulter la transcription et exporter un fichier de sous-titres.</p></section>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#121c31;--line:#293956;--txt:#eff4ff;--muted:#a2b0c8;--blue:#668cff;--cyan:#56d6d0}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 15% 0%,#1b2b50 0,transparent 42%),var(--bg);color:var(--txt);font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+.wrap{width:min(1000px,calc(100% - 32px));margin:auto}
+.top{display:flex;justify-content:space-between;align-items:center;padding:20px 0;border-bottom:1px solid #ffffff18}
+.brand{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:800}
+.mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--blue),var(--cyan));display:grid;place-items:center;color:#071225}
+.tag{font-size:11px;color:#c2d0e8;border:1px solid #ffffff25;border-radius:30px;padding:7px 10px}
+.hero{padding:46px 0 26px}
+.eyebrow{color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}
+h1{font-size:clamp(30px,6vw,46px);line-height:1.1;letter-spacing:-1.5px;margin:12px 0}
+.hero p,.sub{color:var(--muted);line-height:1.65}
+.hero p{max-width:700px}
+.grid{display:grid;gap:18px;padding-bottom:40px}
+.card{background:linear-gradient(145deg,#162139,#10182a);border:1px solid var(--line);border-radius:18px;padding:21px;box-shadow:0 16px 45px #0002}
+.head{display:flex;gap:12px;align-items:center;margin-bottom:16px}
+.ico{width:38px;height:38px;border-radius:12px;background:#293d63;display:grid;place-items:center}
+h2{font-size:18px;margin:0}
+.sub{font-size:13px;margin:4px 0 0}
+label{display:block;margin:15px 0 8px;font-size:13px;font-weight:700;color:#cbd7eb}
+input,textarea,select{width:100%;border:1px solid #394a68;background:#0a1222;color:var(--txt);border-radius:11px;padding:14px;font:inherit;outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--blue);box-shadow:0 0 0 3px #668cff22}
+select{cursor:pointer}
+textarea{min-height:230px;resize:vertical;line-height:1.7}
+.row{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}
+button{border:0;border-radius:10px;padding:12px 15px;font:inherit;font-size:13px;font-weight:750;cursor:pointer}
+.primary{background:linear-gradient(135deg,#668cff,#4e70e5);color:white}
+.secondary{background:#263754;color:#e9f0ff;border:1px solid #3b4d6c}
+.ghost{background:transparent;color:#c5d2e8;border:1px solid #3b4d6c}
+button:disabled{opacity:.55;cursor:wait}
+#status{margin:14px 0 0;padding:12px;background:#0a1425;border:1px solid #293956;border-radius:10px;color:#b5c7e4;font-size:13px;line-height:1.5}
+#status.ok{color:#82e3b8}
+#status.error{color:#ffaaa8}
+#playerBox{margin-top:16px;border-radius:13px;overflow:hidden}
+#player{display:block;width:100%;aspect-ratio:16/9;border:0}
+.hidden{display:none!important}
+.footer{text-align:center;color:#71819d;border-top:1px solid #ffffff18;padding:22px 0 32px;font-size:12px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}.video{grid-column:1/-1}}
+@media(max-width:520px){.card{padding:16px}.hero{padding-top:34px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<a class="brand" href="./"><span class="mark">P</span>PolyLingo AI</a>
+<span class="tag">VIDEO STUDIO</span>
+</header>
+
+<section class="hero">
+<div class="eyebrow">Comprendre · Transcrire · Traduire</div>
+<h1>Vos vidéos, leurs mots.<br>Sans barrière de langue.</h1>
+<p>Collez un lien YouTube pour récupérer les sous-titres disponibles, consulter la transcription et exporter un fichier de sous-titres.</p>
+</section>
+
 <main class="grid">
-<section class="card video"><div class="head"><div class="ico">▶</div><div><h2>Ajouter une vidéo</h2><p class="sub">Collez le lien d'une vidéo YouTube publique.</p></div></div><label for="youtubeUrl">Lien YouTube</label><input id="youtubeUrl" type="url" inputmode="url" placeholder="https://www.youtube.com/watch?v=…"><div class="row"><button class="secondary" onclick="loadVideo()">Afficher la vidéo</button><button class="primary" id="transcribeBtn" onclick="transcribe()">Lancer la transcription</button></div><p id="status" role="status" aria-live="polite">En attente d'un lien YouTube.</p><div id="playerBox" class="hidden"><iframe id="player" title="Lecteur YouTube" allowfullscreen></iframe></div></section>
-<section class="card"><div class="head"><div class="ico">✍</div><div><h2>Transcription</h2><p class="sub">Le texte récupéré s'affichera ici.</p></div></div><textarea id="transcript" placeholder="La transcription apparaîtra ici…"></textarea><div class="row"><button class="secondary" onclick="copyText()">Copier</button><button class="ghost" onclick="clearText()">Effacer</button><button class="primary" onclick="downloadText()">Exporter TXT</button><button class="primary" onclick="exportSRT()">Exporter SRT</button></div></section>
-<section class="card"><div class="head"><div class="ico">文</div><div><h2>Traduction française</h2><p class="sub">Ouvre Google Traduction dans un nouvel onglet.</p></div></div><p class="sub">La traduction est réalisée sur le service Google Traduction.</p><div class="row"><button class="primary" onclick="translateText()">Ouvrir la traduction</button></div></section>
-</main><footer class="footer">PolyLingo AI · Studio de transcription vidéo</footer></div>
+<section class="card video">
+<div class="head">
+<div class="ico">▶</div>
+<div>
+<h2>Ajouter une vidéo</h2>
+<p class="sub">Collez le lien d'une vidéo YouTube publique.</p>
+</div>
+</div>
+<label for="youtubeUrl">Lien YouTube</label>
+<input id="youtubeUrl" type="url" inputmode="url" placeholder="https://www.youtube.com/watch?v=…">
+<div class="row">
+<button class="secondary" onclick="loadVideo()">Afficher la vidéo</button>
+<button class="primary" id="transcribeBtn" onclick="transcribe()">Lancer la transcription</button>
+</div>
+<p id="status" role="status" aria-live="polite">En attente d'un lien YouTube.</p>
+<div id="playerBox" class="hidden">
+<iframe id="player" title="Lecteur YouTube" allowfullscreen></iframe>
+</div>
+</section>
+
+<section class="card">
+<div class="head">
+<div class="ico">✍</div>
+<div>
+<h2>Transcription</h2>
+<p class="sub">Le texte récupéré s'affichera ici.</p>
+</div>
+</div>
+<textarea id="transcript" placeholder="La transcription apparaîtra ici…"></textarea>
+<div class="row">
+<button class="secondary" onclick="copyText()">Copier</button>
+<button class="ghost" onclick="clearText()">Effacer</button>
+<button class="primary" onclick="downloadText()">Exporter TXT</button>
+<button class="primary" onclick="exportSRT()">Exporter SRT</button>
+</div>
+</section>
+
+<section class="card">
+<div class="head">
+<div class="ico">文</div>
+<div>
+<h2>Traduction intégrée</h2>
+<p class="sub">Traduction automatique avec MyMemory.</p>
+</div>
+</div>
+
+<label for="sourceLang">Langue du texte original</label>
+<select id="sourceLang">
+<option value="en">Anglais</option>
+<option value="ar">Arabe</option>
+<option value="fr">Français</option>
+<option value="es">Espagnol</option>
+<option value="pt">Portugais</option>
+<option value="de">Allemand</option>
+<option value="it">Italien</option>
+<option value="tr">Turc</option>
+<option value="ru">Russe</option>
+</select>
+
+<label for="targetLang">Traduire vers</label>
+<select id="targetLang">
+<option value="fr" selected>Français</option>
+<option value="en">Anglais</option>
+<option value="ar">Arabe</option>
+<option value="es">Espagnol</option>
+<option value="pt">Portugais</option>
+<option value="de">Allemand</option>
+<option value="it">Italien</option>
+<option value="tr">Turc</option>
+<option value="ru">Russe</option>
+</select>
+
+<p class="sub">Limite de test : environ 4 500 caractères par jour. Le texte est envoyé au service MyMemory. La qualité peut varier selon les langues et les dialectes.</p>
+
+<div class="row">
+<button class="primary" id="myMemoryBtn" onclick="translateWithMyMemory()">Traduire gratuitement</button>
+<button class="secondary" onclick="translateText()">Google Traduction (secours)</button>
+</div>
+
+<label for="translationOutput">Résultat de la traduction</label>
+<textarea id="translationOutput" placeholder="La traduction apparaîtra ici…" readonly></textarea>
+
+<div class="row">
+<button class="secondary" onclick="copyTranslation()">Copier la traduction</button>
+<button class="primary" onclick="downloadTranslation()">Exporter TXT</button>
+</div>
+</section>
+</main>
+
+<footer class="footer">PolyLingo AI · Studio de transcription vidéo</footer>
+</div>
+
 <script>
-const API_URL="https://polylingo-api.alydiaharakoita.workers.dev";window.transcriptChunks=[];
-function getVideoId(value){try{const u=new URL(value.trim());let id="";if(u.hostname==="youtu.be")id=u.pathname.split("/")[1]||"";else if(u.hostname==="youtube.com"||u.hostname.endsWith(".youtube.com")){if(u.pathname==="/watch")id=u.searchParams.get("v")||"";else{const p=u.pathname.split("/");const i=p.findIndex(x=>["embed","shorts","live"].includes(x));if(i!==-1)id=p[i+1]||"";}}return /^[a-zA-Z0-9_-]{11}$/.test(id)?id:null;}catch(e){return null;}}
-function setStatus(msg,type=""){const e=document.getElementById("status");e.textContent=msg;e.className=type;}
-function loadVideo(){const id=getVideoId(document.getElementById("youtubeUrl").value);if(!id)return setStatus("Lien YouTube invalide. Vérifie l'adresse.","error");document.getElementById("player").src="https://www.youtube-nocookie.com/embed/"+id;document.getElementById("playerBox").classList.remove("hidden");setStatus("Vidéo chargée. Tu peux lancer la transcription.","ok");}
-async function apiRequest(data){const r=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});let j;try{j=await r.json();}catch(e){throw Error("Réponse illisible du serveur.");}if(!r.ok)throw Error(j.details||j.message||j.error||"Erreur serveur "+r.status);return j;}
-async function transcribe(){const url=document.getElementById("youtubeUrl").value.trim();if(!getVideoId(url))return setStatus("Entre d'abord un lien YouTube valide.","error");const b=document.getElementById("transcribeBtn");b.disabled=true;window.transcriptChunks=[];setStatus("Connexion au service de transcription…");try{let r=await apiRequest({url});if(r.jobId){setStatus("Transcription en cours…");let n=0;while(n<120){await new Promise(ok=>setTimeout(ok,1000));r=await apiRequest({jobId:r.jobId});n++;if(r.status==="completed")break;if(r.status==="failed")throw Error(r.error?.message||"Le traitement a échoué.");setStatus("Traitement en cours… "+n+" s");}if(r.status!=="completed")throw Error("Le traitement prend trop de temps. Réessaie.");}if(!Array.isArray(r.content)&&typeof r.content!=="string")throw Error(r.message||r.error||"Aucun sous-titre disponible pour cette vidéo.");window.transcriptChunks=Array.isArray(r.content)?r.content:[];const t=Array.isArray(r.content)?r.content.map(x=>x.text||"").join("\n"):r.content;if(!t.trim())throw Error("Aucun texte retourné.");document.getElementById("transcript").value=t;setStatus("Transcription récupérée. Langue : "+(r.lang||"non précisée")+".","ok");}catch(e){setStatus("Impossible de terminer : "+e.message,"error");}finally{b.disabled=false;}}
-function copyText(){const t=document.getElementById("transcript").value;if(!t.trim())return setStatus("Aucun texte à copier.","error");if(navigator.clipboard?.writeText)navigator.clipboard.writeText(t).then(()=>setStatus("Texte copié.","ok")).catch(()=>setStatus("Copie indisponible sur ce navigateur.","error"));else setStatus("Copie non prise en charge par ce navigateur.","error");}
-function clearText(){document.getElementById("transcript").value="";window.transcriptChunks=[];setStatus("Transcription effacée.");}
-function downloadFile(content,name,type){const blob=new Blob([content],{type});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
-function downloadText(){const t=document.getElementById("transcript").value;if(!t.trim())return setStatus("Aucun texte à exporter.","error");downloadFile(t,"polyl ingo-transcription.txt".replace(" ",""),"text/plain;charset=utf-8");}
-function stamp(ms){const h=Math.floor(ms/3600000),m=Math.floor(ms%3600000/60000),s=Math.floor(ms%60000/1000),z=Math.floor(ms%1000);return [h,m,s].map(x=>String(x).padStart(2,"0")).join(":")+","+String(z).padStart(3,"0");}
-function exportSRT(){const c=window.transcriptChunks||[];if(!c.length)return setStatus("Aucun horodatage disponible pour le fichier SRT.","error");const s=c.map((x,i)=>{const a=Number(x.offset)||0;return(i+1)+"\n"+stamp(a)+" --> "+stamp(a+(Number(x.duration)||0))+"\n"+(x.text||"")+"\n";}).join("\n");downloadFile(s,"polyl ingo-sous-titres.srt".replace(" ",""),"text/plain;charset=utf-8");}
-function translateText(){const t=document.getElementById("transcript").value.trim();if(!t)return setStatus("Ajoute ou récupère d'abord une transcription.","error");window.open("https://translate.google.com/?sl=auto&tl=fr&text="+encodeURIComponent(t),"_blank","noopener");}
-</script></body></html>
+const API_URL="https://polylingo-api.alydiaharakoita.workers.dev";
+window.transcriptChunks=[];
+
+function getVideoId(value){
+try{
+const u=new URL(value.trim());
+let id="";
+if(u.hostname==="youtu.be")id=u.pathname.split("/")[1]||"";
+else if(u.hostname==="youtube.com"||u.hostname.endsWith(".youtube.com")){
+if(u.pathname==="/watch")id=u.searchParams.get("v")||"";
+else{
+const p=u.pathname.split("/");
+const i=p.findIndex(x=>["embed","shorts","live"].includes(x));
+if(i!==-1)id=p[i+1]||"";
+}
+}
+return /^[a-zA-Z0-9_-]{11}$/.test(id)?id:null;
+}catch(e){return null;}
+}
+
+function setStatus(msg,type=""){
+const e=document.getElementById("status");
+e.textContent=msg;
+e.className=type;
+}
+
+function loadVideo(){
+const id=getVideoId(document.getElementById("youtubeUrl").value);
+if(!id)return setStatus("Lien YouTube invalide. Vérifie l'adresse.","error");
+document.getElementById("player").src="https://www.youtube-nocookie.com/embed/"+id;
+document.getElementById("playerBox").classList.remove("hidden");
+setStatus("Vidéo chargée. Tu peux lancer la transcription.","ok");
+}
+
+async function apiRequest(data){
+const r=await fetch(API_URL,{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify(data)
+});
+let j;
+try{j=await r.json();}
+catch(e){throw Error("Réponse illisible du serveur.");}
+if(!r.ok)throw Error(j.details||j.message||j.error||"Erreur serveur "+r.status);
+return j;
+}
+
+async function transcribe(){
+const url=document.getElementById("youtubeUrl").value.trim();
+if(!getVideoId(url))return setStatus("Entre d'abord un lien YouTube valide.","error");
+const b=document.getElementById("transcribeBtn");
+b.disabled=true;
+window.transcriptChunks=[];
+setStatus("Connexion au service de transcription…");
+try{
+let r=await apiRequest({url});
+if(r.jobId){
+setStatus("Transcription en cours…");
+let n=0;
+while(n<120){
+await new Promise(ok=>setTimeout(ok,1000));
+r=await apiRequest({jobId:r.jobId});
+n++;
+if(r.status==="completed")break;
+if(r.status==="failed")throw Error(r.error?.message||"Le traitement a échoué.");
+setStatus("Traitement en cours… "+n+" s");
+}
+if(r.status!=="completed")throw Error("Le traitement prend trop de temps. Réessaie.");
+}
+if(!Array.isArray(r.content)&&typeof r.content!=="string")throw Error(r.message||r.error||"Aucun sous-titre disponible pour cette vidéo.");
+window.transcriptChunks=Array.isArray(r.content)?r.content:[];
+const t=Array.isArray(r.content)?r.content.map(x=>x.text||"").join("\n"):r.content;
+if(!t.trim())throw Error("Aucun texte retourné.");
+document.getElementById("transcript").value=t;
+setStatus("Transcription récupérée. Langue : "+(r.lang||"non précisée")+".","ok");
+}catch(e){
+setStatus("Impossible de terminer : "+e.message,"error");
+}finally{
+b.disabled=false;
+}
+}
+
+function copyText(){
+const t=document.getElementById("transcript").value;
+if(!t.trim())return setStatus("Aucun texte à copier.","error");
+if(navigator.clipboard?.writeText)
+navigator.clipboard.writeText(t).then(()=>setStatus("Texte copié.","ok")).catch(()=>setStatus("Copie indisponible sur ce navigateur.","error"));
+else setStatus("Copie non prise en charge par ce navigateur.","error");
+}
+
+function clearText(){
+document.getElementById("transcript").value="";
+window.transcriptChunks=[];
+setStatus("Transcription effacée.");
+}
+
+function downloadFile(content,name,type){
+const blob=new Blob([content],{type});
+const url=URL.createObjectURL(blob);
+const a=document.createElement("a");
+a.href=url;
+a.download=name;
+document.body.appendChild(a);
+a.click();
+a.remove();
+setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+
+function downloadText(){
+const t=document.getElementById("transcript").value;
+if(!t.trim())return setStatus("Aucun texte à exporter.","error");
+downloadFile(t,"polylingo-transcription.txt","text/plain;charset=utf-8");
+}
+
+function stamp(ms){
+const h=Math.floor(ms/3600000);
+const m=Math.floor(ms%3600000/60000);
+const s=Math.floor(ms%60000/1000);
+const z=Math.floor(ms%1000);
+return [h,m,s].map(x=>String(x).padStart(2,"0")).join(":")+","+String(z).padStart(3,"0");
+}
+
+function exportSRT(){
+const c=window.transcriptChunks||[];
+if(!c.length)return setStatus("Aucun horodatage disponible pour le fichier SRT.","error");
+const s=c.map((x,i)=>{
+const a=Number(x.offset)||0;
+return(i+1)+"\n"+stamp(a)+" --> "+stamp(a+(Number(x.duration)||0))+"\n"+(x.text||"")+"\n";
+}).join("\n");
+downloadFile(s,"polylingo-sous-titres.srt","text/plain;charset=utf-8");
+}
+
+function translateText(){
+const t=document.getElementById("transcript").value.trim();
+if(!t)return setStatus("Ajoute ou récupère d'abord une transcription.","error");
+const source=document.getElementById("sourceLang").value;
+const target=document.getElementById("targetLang").value;
+window.open("https://translate.google.com/?sl="+source+"&tl="+target+"&text="+encodeURIComponent(t),"_blank","noopener");
+}
+
+function splitForTranslation(text,max=450){
+const words=text.split(/(\s+)/);
+const chunks=[];
+let part="";
+for(const word of words){
+if((part+word).length>max&&part){
+chunks.push(part);
+part="";
+}
+part+=word;
+}
+if(part)chunks.push(part);
+return chunks;
+}
+
+async function translateWithMyMemory(){
+const input=document.getElementById("transcript").value.trim();
+if(!input)return setStatus("Ajoute ou récupère d'abord une transcription.","error");
+if(input.length>4500)return setStatus("Pour ce test gratuit, limite le texte à 4 500 caractères. Sélectionne une partie de la transcription et traduis-la séparément.","error");
+
+const source=document.getElementById("sourceLang").value;
+const target=document.getElementById("targetLang").value;
+
+if(source===target){
+document.getElementById("translationOutput").value=input;
+return setStatus("Les deux langues sont identiques.","ok");
+}
+
+const btn=document.getElementById("myMemoryBtn");
+const output=document.getElementById("translationOutput");
+btn.disabled=true;
+output.value="";
+
+try{
+const chunks=splitForTranslation(input);
+const translated=[];
+
+for(let i=0;i<chunks.length;i++){
+setStatus("Traduction en cours… partie "+(i+1)+" sur "+chunks.length);
+
+const url="https://api.mymemory.translated.net/get?q="+encodeURIComponent(chunks[i])+"&langpair="+encodeURIComponent(source+"|"+target);
+const response=await fetch(url);
+
+if(!response.ok)throw Error("Le service de traduction a répondu avec l'erreur "+response.status+".");
+
+const data=await response.json();
+
+if(data.responseStatus!==200||!data.responseData?.translatedText)
+throw Error(data.responseDetails||"Le service n'a pas fourni de traduction.");
+
+translated.push(data.responseData.translatedText);
+
+if(i<chunks.length-1)await new Promise(resolve=>setTimeout(resolve,350));
+}
+
+output.value=translated.join(" ");
+setStatus("Traduction terminée. Vérifie le résultat, surtout pour les expressions et les dialectes.","ok");
+
+}catch(error){
+setStatus("La traduction intégrée n'a pas fonctionné : "+error.message+" Tu peux utiliser Google Traduction (secours).","error");
+}finally{
+btn.disabled=false;
+}
+}
+
+function copyTranslation(){
+const t=document.getElementById("translationOutput").value;
+if(!t.trim())return setStatus("Aucune traduction à copier.","error");
+if(navigator.clipboard?.writeText)
+navigator.clipboard.writeText(t).then(()=>setStatus("Traduction copiée.","ok")).catch(()=>setStatus("Copie indisponible sur ce navigateur.","error"));
+else setStatus("Copie non prise en charge par ce navigateur.","error");
+}
+
+function downloadTranslation(){
+const t=document.getElementById("translationOutput").value;
+if(!t.trim())return setStatus("Aucune traduction à exporter.","error");
+downloadFile(t,"polylingo-traduction.txt","text/plain;charset=utf-8");
+}
+</script>
+</body>
+</html>
+
