@@ -264,6 +264,76 @@ function exportSRT(){
 
   downloadFile(text,"sous-titres.srt","text/plain;charset=utf-8");
 }
+  let recognition = null;
+let isListening = false;
+
+function startSpeech() {
+  const SpeechRecognition =
+    window.SpeechRecognition || window.webkitSpeechRecognition;
+
+  const status = document.getElementById("speechStatus");
+
+  if (!SpeechRecognition) {
+    status.textContent =
+      "Ton navigateur ne prend pas en charge la transcription vocale.";
+    return;
+  }
+
+  if (isListening) return;
+
+  recognition = new SpeechRecognition();
+  recognition.lang = document.getElementById("speechLanguage").value;
+  recognition.continuous = true;
+  recognition.interimResults = true;
+
+  recognition.onstart = function () {
+    isListening = true;
+    status.textContent = "Microphone activé. Parle maintenant…";
+  };
+
+  recognition.onresult = function (event) {
+    let finalText = "";
+    let interimText = "";
+
+    for (let i = event.resultIndex; i < event.results.length; i++) {
+      const transcript = event.results[i][0].transcript;
+
+      if (event.results[i].isFinal) {
+        finalText += transcript + " ";
+      } else {
+        interimText += transcript;
+      }
+    }
+
+    const textarea = document.getElementById("transcript");
+
+    if (finalText) {
+      textarea.value += finalText;
+    }
+
+    status.textContent = interimText
+      ? "En cours : " + interimText
+      : "Transcription en cours…";
+  };
+
+  recognition.onerror = function (event) {
+    isListening = false;
+    status.textContent = "Erreur : " + event.error;
+  };
+
+  recognition.onend = function () {
+    isListening = false;
+    status.textContent = "Transcription arrêtée.";
+  };
+
+  recognition.start();
+}
+
+function stopSpeech() {
+  if (recognition && isListening) {
+    recognition.stop();
+  }
+}
 </script>
 </body>
 </html>
