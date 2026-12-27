@@ -311,6 +311,54 @@ return chunks;
 }
 
 async function translateWithMyMemory(){
+  const input = document.getElementById("transcript").value.trim();
+
+  if(!input){
+    return setStatus("Ajoute ou récupère d'abord une transcription.","error");
+  }
+
+  const source = document.getElementById("sourceLang").value;
+  const target = document.getElementById("targetLang").value;
+
+  const btn = document.getElementById("myMemoryBtn");
+  const output = document.getElementById("translationOutput");
+
+  btn.disabled = true;
+  output.value = "";
+
+  try {
+    setStatus("Connexion à l'agent de traduction PolyLingo…");
+
+    const result = await apiRequest({
+      action: "translate",
+      text: input,
+      source: source,
+      target: target
+    });
+
+    if(!result.translation){
+      throw Error("Aucune traduction reçue.");
+    }
+
+    output.value = result.translation;
+
+    setStatus(
+      "Traduction terminée avec " +
+      (result.engine || "le moteur disponible") +
+      ". Parties traitées : " +
+      (result.chunks || 1) + ".",
+      "ok"
+    );
+
+  } catch(error) {
+    setStatus(
+      "Erreur de traduction : " + error.message,
+      "error"
+    );
+  } finally {
+    btn.disabled = false;
+  }
+}
 const input=document.getElementById("transcript").value.trim();
 if(!input)return setStatus("Ajoute ou récupère d'abord une transcription.","error");
 if(input.length>4500)return setStatus("Pour ce test gratuit, limite le texte à 4 500 caractères. Sélectionne une partie de la transcription et traduis-la séparément.","error");
