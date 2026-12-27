@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -104,7 +105,7 @@ button:disabled{opacity:.55;cursor:wait}
 <div class="ico">文</div>
 <div>
 <h2>Traduction intégrée</h2>
-<p class="sub">Traduction automatique avec MyMemory.</p>
+<p class="sub">Traduction automatique avec l'agent PolyLingo.</p>
 </div>
 </div>
 
@@ -134,7 +135,7 @@ button:disabled{opacity:.55;cursor:wait}
 <option value="ru">Russe</option>
 </select>
 
-<p class="sub">Limite de test : environ 4 500 caractères par jour. Le texte est envoyé au service MyMemory. La qualité peut varier selon les langues et les dialectes.</p>
+<p class="sub">Le service MyMemory peut appliquer une limite d'utilisation. La qualité peut varier selon les langues et les dialectes.</p>
 
 <div class="row">
 <button class="primary" id="myMemoryBtn" onclick="translateWithMyMemory()">Traduire gratuitement</button>
@@ -295,114 +296,52 @@ const target=document.getElementById("targetLang").value;
 window.open("https://translate.google.com/?sl="+source+"&tl="+target+"&text="+encodeURIComponent(t),"_blank","noopener");
 }
 
-function splitForTranslation(text,max=450){
-const words=text.split(/(\s+)/);
-const chunks=[];
-let part="";
-for(const word of words){
-if((part+word).length>max&&part){
-chunks.push(part);
-part="";
-}
-part+=word;
-}
-if(part)chunks.push(part);
-return chunks;
-}
-
 async function translateWithMyMemory(){
-  const input = document.getElementById("transcript").value.trim();
-
-  if(!input){
-    return setStatus("Ajoute ou récupère d'abord une transcription.","error");
-  }
-
-  const source = document.getElementById("sourceLang").value;
-  const target = document.getElementById("targetLang").value;
-
-  const btn = document.getElementById("myMemoryBtn");
-  const output = document.getElementById("translationOutput");
-
-  btn.disabled = true;
-  output.value = "";
-
-  try {
-    setStatus("Connexion à l'agent de traduction PolyLingo…");
-
-    const result = await apiRequest({
-      action: "translate",
-      text: input,
-      source: source,
-      target: target
-    });
-
-    if(!result.translation){
-      throw Error("Aucune traduction reçue.");
-    }
-
-    output.value = result.translation;
-
-    setStatus(
-      "Traduction terminée avec " +
-      (result.engine || "le moteur disponible") +
-      ". Parties traitées : " +
-      (result.chunks || 1) + ".",
-      "ok"
-    );
-
-  } catch(error) {
-    setStatus(
-      "Erreur de traduction : " + error.message,
-      "error"
-    );
-  } finally {
-    btn.disabled = false;
-  }
-}
 const input=document.getElementById("transcript").value.trim();
-if(!input)return setStatus("Ajoute ou récupère d'abord une transcription.","error");
-if(input.length>4500)return setStatus("Pour ce test gratuit, limite le texte à 4 500 caractères. Sélectionne une partie de la transcription et traduis-la séparément.","error");
+
+if(!input){
+return setStatus("Ajoute ou récupère d'abord une transcription.","error");
+}
 
 const source=document.getElementById("sourceLang").value;
 const target=document.getElementById("targetLang").value;
+const btn=document.getElementById("myMemoryBtn");
+const output=document.getElementById("translationOutput");
 
 if(source===target){
-document.getElementById("translationOutput").value=input;
+output.value=input;
 return setStatus("Les deux langues sont identiques.","ok");
 }
 
-const btn=document.getElementById("myMemoryBtn");
-const output=document.getElementById("translationOutput");
 btn.disabled=true;
 output.value="";
 
 try{
-const chunks=splitForTranslation(input);
-const translated=[];
+setStatus("Connexion à l'agent de traduction PolyLingo…");
 
-for(let i=0;i<chunks.length;i++){
-setStatus("Traduction en cours… partie "+(i+1)+" sur "+chunks.length);
+const result=await apiRequest({
+action:"translate",
+text:input,
+source:source,
+target:target
+});
 
-const url="https://api.mymemory.translated.net/get?q="+encodeURIComponent(chunks[i])+"&langpair="+encodeURIComponent(source+"|"+target);
-const response=await fetch(url);
-
-if(!response.ok)throw Error("Le service de traduction a répondu avec l'erreur "+response.status+".");
-
-const data=await response.json();
-
-if(data.responseStatus!==200||!data.responseData?.translatedText)
-throw Error(data.responseDetails||"Le service n'a pas fourni de traduction.");
-
-translated.push(data.responseData.translatedText);
-
-if(i<chunks.length-1)await new Promise(resolve=>setTimeout(resolve,350));
+if(!result.translation){
+throw Error("Aucune traduction reçue.");
 }
 
-output.value=translated.join(" ");
-setStatus("Traduction terminée. Vérifie le résultat, surtout pour les expressions et les dialectes.","ok");
+output.value=result.translation;
+
+setStatus(
+"Traduction terminée avec "+
+(result.engine||"le moteur disponible")+
+". Parties traitées : "+
+(result.chunks||1)+".",
+"ok"
+);
 
 }catch(error){
-setStatus("La traduction intégrée n'a pas fonctionné : "+error.message+" Tu peux utiliser Google Traduction (secours).","error");
+setStatus("Erreur de traduction : "+error.message,"error");
 }finally{
 btn.disabled=false;
 }
@@ -424,4 +363,3 @@ downloadFile(t,"polylingo-traduction.txt","text/plain;charset=utf-8");
 </script>
 </body>
 </html>
-
