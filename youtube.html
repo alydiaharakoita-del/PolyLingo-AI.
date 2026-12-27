@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -10,59 +9,37 @@
 <style>
 *{box-sizing:border-box}
 body{
-  margin:0;
-  background:#080e1d;
-  color:#f1f5f9;
-  font-family:Arial,sans-serif;
-  padding:20px;
+  margin:0;background:#080e1d;color:#f1f5f9;
+  font-family:Arial,sans-serif;padding:20px
 }
 .container{max-width:850px;margin:auto}
 header{margin-bottom:25px}
 .logo{font-size:25px;font-weight:bold;color:#60a5fa}
-.subtitle{color:#94a3b8;font-size:14px}
+.subtitle,.note{color:#94a3b8;font-size:14px;line-height:1.6}
 .card{
-  background:#111c31;
-  border:1px solid #263550;
-  border-radius:15px;
-  padding:18px;
-  margin-bottom:18px;
+  background:#111c31;border:1px solid #263550;
+  border-radius:15px;padding:18px;margin-bottom:18px
 }
 h2{font-size:18px;margin-top:0}
 label{display:block;margin:12px 0 8px;color:#cbd5e1}
-input,textarea{
-  width:100%;
-  background:#080e1d;
-  border:1px solid #34445f;
-  border-radius:9px;
-  padding:13px;
-  color:white;
-  font-size:15px;
-  outline:none;
+input,textarea,select{
+  width:100%;background:#080e1d;border:1px solid #34445f;
+  border-radius:9px;padding:13px;color:white;font-size:15px
 }
-textarea{min-height:190px;resize:vertical;line-height:1.6}
+textarea{min-height:160px;resize:vertical;line-height:1.6}
 button{
-  border:0;
-  border-radius:9px;
-  padding:12px 15px;
-  margin:8px 5px 0 0;
-  background:#2563eb;
-  color:white;
-  font-weight:bold;
-  cursor:pointer;
+  border:0;border-radius:9px;padding:12px 15px;
+  margin:8px 5px 0 0;background:#2563eb;
+  color:white;font-weight:bold;cursor:pointer
 }
 button.secondary{background:#334155}
 button.green{background:#047857}
-button:hover{opacity:.9}
+button.red{background:#b91c1c}
 #player{
-  width:100%;
-  aspect-ratio:16/9;
-  border:0;
-  border-radius:12px;
-  background:#000;
-  margin-top:15px;
+  width:100%;aspect-ratio:16/9;border:0;
+  border-radius:12px;background:#000;margin-top:15px
 }
 .hidden{display:none}
-.note{font-size:13px;color:#94a3b8;line-height:1.6}
 .status{font-size:13px;color:#86efac;margin-top:10px}
 footer{text-align:center;color:#64748b;font-size:12px;padding:20px}
 </style>
@@ -78,40 +55,56 @@ footer{text-align:center;color:#64748b;font-size:12px;padding:20px}
 
 <section class="card">
   <h2>🎬 Lecteur YouTube</h2>
-  <label for="youtubeUrl">Colle le lien de ta vidéo</label>
+  <label for="youtubeUrl">Lien de la vidéo</label>
   <input id="youtubeUrl" placeholder="https://www.youtube.com/watch?v=...">
   <button onclick="loadVideo()">Afficher la vidéo</button>
   <p id="videoStatus" class="note"></p>
   <div id="playerBox" class="hidden">
-    <iframe id="player"
-      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-      allowfullscreen>
+    <iframe id="player" allowfullscreen
+      allow="accelerometer; autoplay; encrypted-media; picture-in-picture">
     </iframe>
   </div>
 </section>
 
 <section class="card">
-  <h2>📝 Espace de transcription</h2>
+  <h2>🎙️ Transcription vocale</h2>
   <p class="note">
-    Colle ici la transcription de ta vidéo. Tu peux utiliser l'arabe,
-    le français, l'anglais ou d'autres langues.
+    Le microphone convertit la parole entendue par ton téléphone en texte.
+    Il ne récupère pas directement le son du lien YouTube.
   </p>
 
-  <label for="transcript">Texte de la transcription</label>
-  <textarea id="transcript" placeholder="الصق النص هنا...&#10;&#10;Colle ta transcription ici..."></textarea>
+  <label for="speechLanguage">Langue parlée</label>
+  <select id="speechLanguage">
+    <option value="ar-SA">Arabe</option>
+    <option value="ar-EG">Arabe égyptien</option>
+    <option value="fr-FR">Français</option>
+    <option value="en-US">Anglais</option>
+  </select>
 
-  <button onclick="copyText()">Copier le texte</button>
+  <button onclick="startSpeech()">🎙️ Démarrer</button>
+  <button class="red" onclick="stopSpeech()">Arrêter</button>
+
+  <p id="speechStatus" class="status">
+    En attente du microphone.
+  </p>
+</section>
+
+<section class="card">
+  <h2>📝 Espace de transcription</h2>
+  <p class="note">Tu peux aussi coller manuellement une transcription ici.</p>
+
+  <label for="transcript">Texte</label>
+  <textarea id="transcript" placeholder="الصق النص هنا..."></textarea>
+
+  <button onclick="copyText()">Copier</button>
   <button class="secondary" onclick="clearText()">Effacer</button>
   <button class="green" onclick="downloadText()">Exporter TXT</button>
-
-  <p id="textStatus" class="status"></p>
 </section>
 
 <section class="card">
   <h2>🌍 Traduction</h2>
   <p class="note">
-    Ouvre Google Traduction avec ton texte pour effectuer une traduction.
-    La traduction n'est pas encore intégrée directement à PolyLingo AI.
+    Ouvre Google Traduction avec ton texte.
   </p>
   <button onclick="translateText()">Traduire en français</button>
 </section>
@@ -119,221 +112,204 @@ footer{text-align:center;color:#64748b;font-size:12px;padding:20px}
 <section class="card">
   <h2>✨ Résumé rapide</h2>
   <p class="note">
-    Cette fonction extrait les premières phrases du texte.
-    Ce n'est pas encore un résumé produit par une intelligence artificielle.
+    Cette fonction extrait les premières phrases.
+    Elle ne produit pas encore un résumé par IA.
   </p>
   <button onclick="makeSummary()">Créer un résumé rapide</button>
-  <textarea id="summary" placeholder="Ton résumé apparaîtra ici..." readonly></textarea>
+  <textarea id="summary" placeholder="Résumé..." readonly></textarea>
   <button class="secondary" onclick="copySummary()">Copier le résumé</button>
 </section>
 
 <section class="card">
   <h2>🎞️ Exporter les sous-titres SRT</h2>
   <p class="note">
-    Pour créer des sous-titres synchronisés, ajoute les horodatages
-    au format SRT dans la transcription. Sans horodatages, le fichier
-    ne sera pas synchronisé avec la vidéo.
+    Ajoute des horodatages SRT à ton texte pour conserver la synchronisation.
   </p>
   <button class="green" onclick="exportSRT()">Exporter SRT</button>
 </section>
 
-<footer>
-  PolyLingo AI · Version prototype
-</footer>
+<footer>PolyLingo AI · Version améliorée</footer>
 
 </div>
 
 <script>
 function getVideoId(url){
   try{
-    const u = new URL(url.trim());
-    let id = "";
-
-    if(u.hostname === "youtu.be"){
-      id = u.pathname.split("/")[1];
+    const u=new URL(url.trim());
+    let id="";
+    if(u.hostname==="youtu.be"){
+      id=u.pathname.split("/")[1];
     }else if(
       u.hostname.includes("youtube.com") ||
       u.hostname.includes("youtube-nocookie.com")
     ){
-      if(u.pathname === "/watch"){
-        id = u.searchParams.get("v");
+      if(u.pathname==="/watch"){
+        id=u.searchParams.get("v");
       }else{
-        const parts = u.pathname.split("/");
-        const index = parts.findIndex(x =>
+        const parts=u.pathname.split("/");
+        const index=parts.findIndex(x=>
           ["embed","shorts","live"].includes(x)
         );
-        if(index !== -1) id = parts[index+1];
+        if(index!==-1)id=parts[index+1];
       }
     }
-
-    return /^[a-zA-Z0-9_-]{11}$/.test(id || "") ? id : null;
-  }catch(e){
-    return null;
-  }
+    return /^[a-zA-Z0-9_-]{11}$/.test(id||"")?id:null;
+  }catch(e){return null}
 }
 
 function loadVideo(){
-  const url = document.getElementById("youtubeUrl").value;
-  const id = getVideoId(url);
-  const status = document.getElementById("videoStatus");
-
+  const id=getVideoId(document.getElementById("youtubeUrl").value);
+  const status=document.getElementById("videoStatus");
   if(!id){
-    status.textContent = "Lien invalide. Vérifie ton adresse YouTube.";
-    status.style.color = "#fca5a5";
+    status.textContent="Lien YouTube invalide.";
+    return;
+  }
+  document.getElementById("player").src=
+    "https://www.youtube-nocookie.com/embed/"+id;
+  document.getElementById("playerBox").classList.remove("hidden");
+  status.textContent="Vidéo chargée.";
+}
+
+let recognition=null;
+let isListening=false;
+
+function startSpeech(){
+  const SpeechRecognition=
+    window.SpeechRecognition||window.webkitSpeechRecognition;
+  const status=document.getElementById("speechStatus");
+
+  if(!SpeechRecognition){
+    status.textContent=
+      "Reconnaissance vocale non disponible. Essaie Google Chrome.";
     return;
   }
 
-  document.getElementById("player").src =
-    "https://www.youtube-nocookie.com/embed/" + id;
+  if(isListening)return;
 
-  document.getElementById("playerBox").classList.remove("hidden");
-  status.textContent = "Vidéo chargée avec succès.";
-  status.style.color = "#86efac";
+  recognition=new SpeechRecognition();
+  recognition.lang=document.getElementById("speechLanguage").value;
+  recognition.continuous=true;
+  recognition.interimResults=true;
+
+  recognition.onstart=()=>{
+    isListening=true;
+    status.textContent="Microphone actif. Parle maintenant...";
+  };
+
+  recognition.onresult=(event)=>{
+    let finalText="";
+    let interimText="";
+
+    for(let i=event.resultIndex;i<event.results.length;i++){
+      const value=event.results[i][0].transcript;
+      if(event.results[i].isFinal){
+        finalText+=value+" ";
+      }else{
+        interimText+=value;
+      }
+    }
+
+    if(finalText){
+      document.getElementById("transcript").value+=finalText;
+    }
+
+    status.textContent=interimText
+      ?"En cours : "+interimText
+      :"Transcription en cours...";
+  };
+
+  recognition.onerror=(event)=>{
+    isListening=false;
+    status.textContent="Erreur : "+event.error;
+  };
+
+  recognition.onend=()=>{
+    isListening=false;
+    status.textContent="Transcription arrêtée.";
+  };
+
+  try{
+    recognition.start();
+  }catch(error){
+    status.textContent="Impossible de démarrer le microphone.";
+  }
+}
+
+function stopSpeech(){
+  if(recognition&&isListening){
+    recognition.stop();
+  }
 }
 
 function copyText(){
-  const text = document.getElementById("transcript").value;
-  if(!text.trim()) return alert("Aucun texte à copier.");
-
+  const text=document.getElementById("transcript").value;
+  if(!text.trim())return alert("Aucun texte à copier.");
   navigator.clipboard.writeText(text)
-    .then(()=>document.getElementById("textStatus").textContent =
-      "Texte copié.")
-    .catch(()=>alert("Copie impossible sur ce navigateur."));
+    .then(()=>alert("Texte copié."))
+    .catch(()=>alert("Copie impossible."));
 }
 
 function clearText(){
   if(confirm("Effacer toute la transcription ?")){
-    document.getElementById("transcript").value = "";
+    document.getElementById("transcript").value="";
   }
 }
 
 function downloadFile(content,name,type){
-  const blob = new Blob([content],{type:type});
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = name;
+  const blob=new Blob([content],{type:type});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=url;
+  a.download=name;
   a.click();
-  URL.revokeObjectURL(url);
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
 
 function downloadText(){
-  const text = document.getElementById("transcript").value;
-  if(!text.trim()) return alert("Ajoute d'abord une transcription.");
+  const text=document.getElementById("transcript").value;
+  if(!text.trim())return alert("Ajoute une transcription.");
   downloadFile(text,"transcription.txt","text/plain;charset=utf-8");
 }
 
 function translateText(){
-  const text = document.getElementById("transcript").value.trim();
-  if(!text) return alert("Ajoute d'abord une transcription.");
-
-  const url = "https://translate.google.com/?sl=auto&tl=fr&text=" +
-    encodeURIComponent(text) + "&op=translate";
-
+  const text=document.getElementById("transcript").value.trim();
+  if(!text)return alert("Ajoute une transcription.");
+  const url="https://translate.google.com/?sl=auto&tl=fr&text="+
+    encodeURIComponent(text)+"&op=translate";
   window.open(url,"_blank");
 }
 
 function makeSummary(){
-  const text = document.getElementById("transcript").value.trim();
-  if(!text) return alert("Ajoute d'abord une transcription.");
-
-  const sentences = text.match(/[^.!?؟]+[.!?؟]?/g) || [text];
-  const count = Math.max(1,Math.ceil(sentences.length * 0.3));
-
-  document.getElementById("summary").value =
+  const text=document.getElementById("transcript").value.trim();
+  if(!text)return alert("Ajoute une transcription.");
+  const sentences=text.match(/[^.!?؟]+[.!?؟]?/g)||[text];
+  const count=Math.max(1,Math.ceil(sentences.length*0.3));
+  document.getElementById("summary").value=
     sentences.slice(0,count).join(" ").trim();
 }
 
 function copySummary(){
-  const text = document.getElementById("summary").value;
-  if(!text) return alert("Crée d'abord un résumé.");
+  const text=document.getElementById("summary").value;
+  if(!text)return alert("Crée d'abord un résumé.");
   navigator.clipboard.writeText(text)
     .then(()=>alert("Résumé copié."))
     .catch(()=>alert("Copie impossible."));
 }
 
 function exportSRT(){
-  const text = document.getElementById("transcript").value.trim();
-  if(!text) return alert("Ajoute d'abord une transcription.");
+  const text=document.getElementById("transcript").value.trim();
+  if(!text)return alert("Ajoute une transcription.");
 
-  const hasTimestamp = /\d{2}:\d{2}:\d{2},\d{3}\s-->\s\d{2}:\d{2}:\d{2},\d{3}/.test(text);
+  const hasTimestamp=
+    /\d{2}:\d{2}:\d{2},\d{3}\s-->\s\d{2}:\d{2}:\d{2},\d{3}/.test(text);
 
   if(!hasTimestamp){
-    return alert("Aucun horodatage SRT détecté. Ajoute les horaires avant l'export.");
+    return alert("Aucun horodatage SRT détecté.");
   }
 
   downloadFile(text,"sous-titres.srt","text/plain;charset=utf-8");
 }
-  let recognition = null;
-let isListening = false;
-
-function startSpeech() {
-  const SpeechRecognition =
-    window.SpeechRecognition || window.webkitSpeechRecognition;
-
-  const status = document.getElementById("speechStatus");
-
-  if (!SpeechRecognition) {
-    status.textContent =
-      "Ton navigateur ne prend pas en charge la transcription vocale.";
-    return;
-  }
-
-  if (isListening) return;
-
-  recognition = new SpeechRecognition();
-  recognition.lang = document.getElementById("speechLanguage").value;
-  recognition.continuous = true;
-  recognition.interimResults = true;
-
-  recognition.onstart = function () {
-    isListening = true;
-    status.textContent = "Microphone activé. Parle maintenant…";
-  };
-
-  recognition.onresult = function (event) {
-    let finalText = "";
-    let interimText = "";
-
-    for (let i = event.resultIndex; i < event.results.length; i++) {
-      const transcript = event.results[i][0].transcript;
-
-      if (event.results[i].isFinal) {
-        finalText += transcript + " ";
-      } else {
-        interimText += transcript;
-      }
-    }
-
-    const textarea = document.getElementById("transcript");
-
-    if (finalText) {
-      textarea.value += finalText;
-    }
-
-    status.textContent = interimText
-      ? "En cours : " + interimText
-      : "Transcription en cours…";
-  };
-
-  recognition.onerror = function (event) {
-    isListening = false;
-    status.textContent = "Erreur : " + event.error;
-  };
-
-  recognition.onend = function () {
-    isListening = false;
-    status.textContent = "Transcription arrêtée.";
-  };
-
-  recognition.start();
-}
-
-function stopSpeech() {
-  if (recognition && isListening) {
-    recognition.stop();
-  }
-}
 </script>
 </body>
 </html>
+
