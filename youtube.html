@@ -1,0 +1,269 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#172554">
+<title>PolyLingo AI - YouTube Studio</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:#080e1d;
+  color:#f1f5f9;
+  font-family:Arial,sans-serif;
+  padding:20px;
+}
+.container{max-width:850px;margin:auto}
+header{margin-bottom:25px}
+.logo{font-size:25px;font-weight:bold;color:#60a5fa}
+.subtitle{color:#94a3b8;font-size:14px}
+.card{
+  background:#111c31;
+  border:1px solid #263550;
+  border-radius:15px;
+  padding:18px;
+  margin-bottom:18px;
+}
+h2{font-size:18px;margin-top:0}
+label{display:block;margin:12px 0 8px;color:#cbd5e1}
+input,textarea{
+  width:100%;
+  background:#080e1d;
+  border:1px solid #34445f;
+  border-radius:9px;
+  padding:13px;
+  color:white;
+  font-size:15px;
+  outline:none;
+}
+textarea{min-height:190px;resize:vertical;line-height:1.6}
+button{
+  border:0;
+  border-radius:9px;
+  padding:12px 15px;
+  margin:8px 5px 0 0;
+  background:#2563eb;
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
+}
+button.secondary{background:#334155}
+button.green{background:#047857}
+button:hover{opacity:.9}
+#player{
+  width:100%;
+  aspect-ratio:16/9;
+  border:0;
+  border-radius:12px;
+  background:#000;
+  margin-top:15px;
+}
+.hidden{display:none}
+.note{font-size:13px;color:#94a3b8;line-height:1.6}
+.status{font-size:13px;color:#86efac;margin-top:10px}
+footer{text-align:center;color:#64748b;font-size:12px;padding:20px}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+  <div class="logo">PolyLingo AI</div>
+  <p class="subtitle">YouTube Studio · Transcription · Traduction</p>
+</header>
+
+<section class="card">
+  <h2>🎬 Lecteur YouTube</h2>
+  <label for="youtubeUrl">Colle le lien de ta vidéo</label>
+  <input id="youtubeUrl" placeholder="https://www.youtube.com/watch?v=...">
+  <button onclick="loadVideo()">Afficher la vidéo</button>
+  <p id="videoStatus" class="note"></p>
+  <div id="playerBox" class="hidden">
+    <iframe id="player"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      allowfullscreen>
+    </iframe>
+  </div>
+</section>
+
+<section class="card">
+  <h2>📝 Espace de transcription</h2>
+  <p class="note">
+    Colle ici la transcription de ta vidéo. Tu peux utiliser l'arabe,
+    le français, l'anglais ou d'autres langues.
+  </p>
+
+  <label for="transcript">Texte de la transcription</label>
+  <textarea id="transcript" placeholder="الصق النص هنا...&#10;&#10;Colle ta transcription ici..."></textarea>
+
+  <button onclick="copyText()">Copier le texte</button>
+  <button class="secondary" onclick="clearText()">Effacer</button>
+  <button class="green" onclick="downloadText()">Exporter TXT</button>
+
+  <p id="textStatus" class="status"></p>
+</section>
+
+<section class="card">
+  <h2>🌍 Traduction</h2>
+  <p class="note">
+    Ouvre Google Traduction avec ton texte pour effectuer une traduction.
+    La traduction n'est pas encore intégrée directement à PolyLingo AI.
+  </p>
+  <button onclick="translateText()">Traduire en français</button>
+</section>
+
+<section class="card">
+  <h2>✨ Résumé rapide</h2>
+  <p class="note">
+    Cette fonction extrait les premières phrases du texte.
+    Ce n'est pas encore un résumé produit par une intelligence artificielle.
+  </p>
+  <button onclick="makeSummary()">Créer un résumé rapide</button>
+  <textarea id="summary" placeholder="Ton résumé apparaîtra ici..." readonly></textarea>
+  <button class="secondary" onclick="copySummary()">Copier le résumé</button>
+</section>
+
+<section class="card">
+  <h2>🎞️ Exporter les sous-titres SRT</h2>
+  <p class="note">
+    Pour créer des sous-titres synchronisés, ajoute les horodatages
+    au format SRT dans la transcription. Sans horodatages, le fichier
+    ne sera pas synchronisé avec la vidéo.
+  </p>
+  <button class="green" onclick="exportSRT()">Exporter SRT</button>
+</section>
+
+<footer>
+  PolyLingo AI · Version prototype
+</footer>
+
+</div>
+
+<script>
+function getVideoId(url){
+  try{
+    const u = new URL(url.trim());
+    let id = "";
+
+    if(u.hostname === "youtu.be"){
+      id = u.pathname.split("/")[1];
+    }else if(
+      u.hostname.includes("youtube.com") ||
+      u.hostname.includes("youtube-nocookie.com")
+    ){
+      if(u.pathname === "/watch"){
+        id = u.searchParams.get("v");
+      }else{
+        const parts = u.pathname.split("/");
+        const index = parts.findIndex(x =>
+          ["embed","shorts","live"].includes(x)
+        );
+        if(index !== -1) id = parts[index+1];
+      }
+    }
+
+    return /^[a-zA-Z0-9_-]{11}$/.test(id || "") ? id : null;
+  }catch(e){
+    return null;
+  }
+}
+
+function loadVideo(){
+  const url = document.getElementById("youtubeUrl").value;
+  const id = getVideoId(url);
+  const status = document.getElementById("videoStatus");
+
+  if(!id){
+    status.textContent = "Lien invalide. Vérifie ton adresse YouTube.";
+    status.style.color = "#fca5a5";
+    return;
+  }
+
+  document.getElementById("player").src =
+    "https://www.youtube-nocookie.com/embed/" + id;
+
+  document.getElementById("playerBox").classList.remove("hidden");
+  status.textContent = "Vidéo chargée avec succès.";
+  status.style.color = "#86efac";
+}
+
+function copyText(){
+  const text = document.getElementById("transcript").value;
+  if(!text.trim()) return alert("Aucun texte à copier.");
+
+  navigator.clipboard.writeText(text)
+    .then(()=>document.getElementById("textStatus").textContent =
+      "Texte copié.")
+    .catch(()=>alert("Copie impossible sur ce navigateur."));
+}
+
+function clearText(){
+  if(confirm("Effacer toute la transcription ?")){
+    document.getElementById("transcript").value = "";
+  }
+}
+
+function downloadFile(content,name,type){
+  const blob = new Blob([content],{type:type});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = name;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function downloadText(){
+  const text = document.getElementById("transcript").value;
+  if(!text.trim()) return alert("Ajoute d'abord une transcription.");
+  downloadFile(text,"transcription.txt","text/plain;charset=utf-8");
+}
+
+function translateText(){
+  const text = document.getElementById("transcript").value.trim();
+  if(!text) return alert("Ajoute d'abord une transcription.");
+
+  const url = "https://translate.google.com/?sl=auto&tl=fr&text=" +
+    encodeURIComponent(text) + "&op=translate";
+
+  window.open(url,"_blank");
+}
+
+function makeSummary(){
+  const text = document.getElementById("transcript").value.trim();
+  if(!text) return alert("Ajoute d'abord une transcription.");
+
+  const sentences = text.match(/[^.!?؟]+[.!?؟]?/g) || [text];
+  const count = Math.max(1,Math.ceil(sentences.length * 0.3));
+
+  document.getElementById("summary").value =
+    sentences.slice(0,count).join(" ").trim();
+}
+
+function copySummary(){
+  const text = document.getElementById("summary").value;
+  if(!text) return alert("Crée d'abord un résumé.");
+  navigator.clipboard.writeText(text)
+    .then(()=>alert("Résumé copié."))
+    .catch(()=>alert("Copie impossible."));
+}
+
+function exportSRT(){
+  const text = document.getElementById("transcript").value.trim();
+  if(!text) return alert("Ajoute d'abord une transcription.");
+
+  const hasTimestamp = /\d{2}:\d{2}:\d{2},\d{3}\s-->\s\d{2}:\d{2}:\d{2},\d{3}/.test(text);
+
+  if(!hasTimestamp){
+    return alert("Aucun horodatage SRT détecté. Ajoute les horaires avant l'export.");
+  }
+
+  downloadFile(text,"sous-titres.srt","text/plain;charset=utf-8");
+}
+</script>
+</body>
+</html>
