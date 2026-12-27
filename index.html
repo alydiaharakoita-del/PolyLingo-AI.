@@ -1,22 +1,24 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>PolyLingo AI</title>
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#172554">
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#0b1020;color:#f1f5f9;font-family:Arial,sans-serif}
-header{padding:25px 18px;background:linear-gradient(135deg,#172554,#312e81)}
-header h1{margin:0;font-size:27px}
+header{padding:28px 18px;background:linear-gradient(135deg,#172554,#312e81)}
+header h1{margin:0;font-size:28px}
 header p{color:#cbd5e1;font-size:14px}
 main{max-width:850px;margin:auto;padding:18px}
-.card{background:#151d30;border:1px solid #29344d;border-radius:15px;padding:17px;margin-bottom:17px}
+.card{background:#151d30;border:1px solid #29344d;border-radius:15px;padding:18px;margin-bottom:17px}
 h2{font-size:18px;margin-top:0}
-textarea{width:100%;min-height:190px;background:#0b1222;color:white;border:1px solid #394663;border-radius:10px;padding:13px;font-size:15px;resize:vertical}
+textarea{width:100%;min-height:190px;background:#0b1222;color:white;border:1px solid #394663;border-radius:10px;padding:13px;font-size:15px}
 button,select{border:0;border-radius:9px;padding:12px;margin:5px 3px 5px 0;font-size:14px}
-button{background:#6366f1;color:white;font-weight:bold;cursor:pointer}
+button{background:#6366f1;color:white;font-weight:bold}
 button.secondary{background:#293650}
 select{background:#293650;color:white}
 .output{white-space:pre-wrap;line-height:1.6;color:#dbeafe;font-size:14px}
@@ -24,6 +26,7 @@ select{background:#293650;color:white}
 footer{text-align:center;color:#64748b;padding:25px;font-size:12px}
 </style>
 </head>
+
 <body>
 
 <header>
@@ -34,9 +37,9 @@ footer{text-align:center;color:#64748b;padding:25px;font-size:12px}
 <main>
 
 <div class="card">
-<h2>🎬 Espace de transcription</h2>
-<p class="small">Colle ici une transcription ou un texte.</p>
-<textarea id="source" placeholder="Colle ton texte arabe, français, anglais ou autre ici..."></textarea>
+<h2>🎬 Transcription</h2>
+<p class="small">Colle une transcription ou un texte ici.</p>
+<textarea id="source" placeholder="Colle ton texte arabe, hassaniya, français ou anglais..."></textarea>
 <p class="small" id="count">0 mot</p>
 </div>
 
@@ -51,22 +54,20 @@ footer{text-align:center;color:#64748b;padding:25px;font-size:12px}
 <option value="de">Allemand</option>
 </select>
 <br>
-<button onclick="translateText()">Traduire le texte</button>
-<p class="small">La traduction s'ouvrira dans Google Traduction.</p>
+<button onclick="translateText()">Traduire</button>
 </div>
 
 <div class="card">
-<h2>🧠 Résumé de texte</h2>
+<h2>🧠 Résumé</h2>
 <button onclick="summarize()">Générer un résumé simple</button>
 <div class="output" id="summary">Ton résumé apparaîtra ici.</div>
 </div>
 
 <div class="card">
-<h2>💬 Générateur de sous-titres</h2>
-<p class="small">Crée des sous-titres SRT à partir du texte collé.</p>
-<button onclick="generateSRT()">Générer les sous-titres</button>
+<h2>💬 Sous-titres</h2>
+<button onclick="generateSRT()">Générer SRT</button>
 <button class="secondary" onclick="downloadSRT()">Télécharger SRT</button>
-<div class="output" id="subtitles">Les sous-titres apparaîtront ici.</div>
+<div class="output" id="subtitles">Tes sous-titres apparaîtront ici.</div>
 </div>
 
 <div class="card">
@@ -77,7 +78,9 @@ footer{text-align:center;color:#64748b;padding:25px;font-size:12px}
 
 </main>
 
-<footer>PolyLingo AI · Première version expérimentale</footer>
+<footer>
+PolyLingo AI · Version expérimentale
+</footer>
 
 <script>
 const source = document.getElementById("source");
@@ -106,7 +109,7 @@ const clean = sentences.map(s=>s.trim()).filter(Boolean);
 const amount = Math.max(1,Math.ceil(clean.length * 0.3));
 document.getElementById("summary").textContent =
 clean.slice(0,amount).join(" ") +
-"\n\nRésumé automatique simplifié : les premières phrases ont été sélectionnées. Ce n'est pas encore un résumé généré par IA.";
+"\n\nRésumé simplifié : les premières phrases ont été sélectionnées. Ce n'est pas encore un résumé généré par IA.";
 }
 
 function timeFormat(seconds){
@@ -122,9 +125,7 @@ if(!text){alert("Colle d'abord une transcription.");return;}
 const sentences = text.match(/[^.!?؟]+[.!?؟]?/g) || [text];
 const clean = sentences.map(s=>s.trim()).filter(Boolean);
 srtContent = clean.map((sentence,i)=>{
-const start = i*4;
-const end = start+4;
-return `${i+1}\n${timeFormat(start)} --> ${timeFormat(end)}\n${sentence}`;
+return `${i+1}\n${timeFormat(i*4)} --> ${timeFormat(i*4+4)}\n${sentence}`;
 }).join("\n\n");
 document.getElementById("subtitles").textContent = srtContent;
 }
@@ -134,22 +135,32 @@ if(!srtContent){alert("Génère d'abord les sous-titres.");return;}
 const blob = new Blob([srtContent],{type:"text/plain;charset=utf-8"});
 const link = document.createElement("a");
 link.href = URL.createObjectURL(blob);
-link.download = "polyl ingo-sous-titres.srt".replace(" ","");
+link.download = "polylingo-sous-titres.srt";
 link.click();
 URL.revokeObjectURL(link.href);
 }
 
 async function copyText(){
 const text = source.value.trim();
-if(!text){alert("Il n'y a aucun texte à copier.");return;}
+if(!text){alert("Aucun texte à copier.");return;}
 try{
 await navigator.clipboard.writeText(text);
 document.getElementById("message").textContent = "Copié !";
 }catch(e){
-document.getElementById("message").textContent =
-"Copie non disponible dans ce navigateur.";
+document.getElementById("message").textContent = "Copie indisponible.";
 }
+}
+
+// Activation de la PWA
+if ("serviceWorker" in navigator) {
+window.addEventListener("load", () => {
+navigator.serviceWorker.register("./sw.js")
+.then(() => console.log("PolyLingo PWA activée"))
+.catch(error => console.error("Erreur PWA :", error));
+});
 }
 </script>
+
 </body>
 </html>
+
